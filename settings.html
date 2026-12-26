@@ -1,206 +1,147 @@
-<!-- png-chinese-converter/settings.html -->
-<div class="inline-drawer CSTT">
-    <div class="inline-drawer-toggle inline-drawer-header">
-        <b data-i18n="title">CSTT 簡繁角色卡轉換</b>
-        <div class="inline-drawer-icon fa-solid fa-circle-chevron-down"></div>
-    </div>
-    <div class="inline-drawer-content cstt-container" style="display: none;">
-        
-        <!-- File Conversion Drawer -->
-        <div class="inline-drawer">
-            <div class="inline-drawer-toggle inline-drawer-header">
-                <b data-i18n="fileConversion">檔案轉換 (File Conversion)</b>
-                <div class="inline-drawer-icon fa-solid fa-circle-chevron-down"></div>
-            </div>
-            <div class="inline-drawer-content" style="display: none;">
-                <div class="cstt-block">
-                    <label for="cstt-language-select" data-i18n="language">介面語言:</label>
-                    <select id="cstt-language-select" class="text_pole">
-                        <option value="zh-TW">繁體中文</option>
-                        <option value="zh-CN">简体中文</option>
-                        <option value="en">English</option>
-                    </select>
-                </div>
+<!-- 文字由 src/i18n.js 依 data-i18n 填入；data-setting 綁定設定值；data-show 控制顯示條件。 -->
+<div class="cstt-launcher inline-drawer wide100p">
+    <b data-i18n="title"></b>
+    <button type="button" class="menu_button" data-open-cstt><i class="fa-solid fa-right-left"></i> <span data-i18n="open"></span></button>
+</div>
 
-                <div class="cstt-block file-input-block">
-                    <div class="file-input-controls">
-                        <label data-i18n="selectFiles">選擇檔案:</label>
-                        <input type="file" id="file-input" class="text_pole" multiple accept=".png,.json" style="display: none;">
-                        <button id="file-select-button" class="menu_button" data-i18n="browse">瀏覽...</button>
-                    </div>
-                    <span id="file-name-display" data-empty="true" style="font-style: italic;">未選擇任何檔案</span>
-                </div>
+<div id="cstt-app" role="dialog" aria-modal="true" aria-labelledby="cstt-title" tabindex="-1" hidden>
+    <div class="cstt-window">
+        <header>
+            <h2 id="cstt-title" data-i18n="title"></h2>
+            <select data-setting="language" data-i18n-label="language">
+                <option value="zh-TW">繁體中文</option>
+                <option value="zh-CN">简体中文</option>
+                <option value="en">English</option>
+            </select>
+            <button type="button" class="cstt-icon" id="close-app" data-i18n-label="close"><i class="fa-solid fa-xmark"></i></button>
+        </header>
 
-                <div class="cstt-block">
-                    <label for="conversion-mode-select" data-i18n="conversionMode">轉換模式:</label>
-                    <div class="cstt-block">
-                    <select id="conversion-mode-select" class="text_pole">
-                        <option value="s2t">簡體 -> 繁體 (標準)</option>
-                        <option value="t2s">繁體 -> 簡體 (標準)</option>
-                        <option value="s2tw">簡體 -> 臺灣正體</option>
-                        <option value="tw2s">臺灣正體 -> 簡體</option>
-                        <option value="s2twp" selected>簡體 -> 臺灣正體 (含慣用語)</option>
-                        <option value="tw2sp">臺灣正體 (含慣用語) -> 簡體</option>
-                        <option value="s2hk">簡體 -> 香港繁體</option>
-                        <option value="hk2s">香港繁體 -> 簡體</option>
-                        <option value="t2tw">繁體 (標準) -> 臺灣正體</option>
-                        <option value="t2hk">繁體 (標準) -> 香港繁體</option>
-                    </select>
-                    </div>
-                </div>
+        <nav role="tablist">
+            <button type="button" role="tab" data-tab="convert"><i class="fa-solid fa-file-arrow-up"></i><span data-i18n="tabConvert"></span></button>
+            <button type="button" role="tab" data-tab="dictionary"><i class="fa-solid fa-book"></i><span data-i18n="tabDictionary"></span></button>
+            <button type="button" role="tab" data-tab="ai"><i class="fa-solid fa-comments"></i><span data-i18n="tabAi"></span></button>
+            <button type="button" role="tab" data-tab="advanced"><i class="fa-solid fa-sliders"></i><span data-i18n="tabAdvanced"></span></button>
+        </nav>
 
-                <div class="cstt-block">
-                    <input type="checkbox" id="auto-import-checkbox" checked>
-                    <label for="auto-import-checkbox" data-i18n="autoImport">自動匯入 (若失敗則改為下載)</label>
-                </div>
+        <main>
+            <section data-panel="convert">
+                <label class="cstt-drop" id="drop-zone">
+                    <input type="file" id="file-input" multiple accept=".png,.json">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <strong data-i18n="dropTitle"></strong>
+                    <small data-i18n="dropHint"></small>
+                </label>
+                <ul class="cstt-list" id="file-list"></ul>
 
-                <div class="cstt-block" id="import-type-block">
-                    <label data-i18n="importType">匯入類型:</label>
-                    <input type="radio" id="import-type-char" name="import-type" value="character" checked>
-                    <label for="import-type-char" data-i18n="character">角色卡</label>
-                    <input type="radio" id="import-type-world" name="import-type" value="world">
-                    <label for="import-type-world" data-i18n="world">世界書</label>
-                    <input type="radio" id="import-type-preset" name="import-type" value="preset">
-                    <label for="import-type-preset" data-i18n="preset">預設</label>
-                    <input type="radio" id="import-type-regex" name="import-type" value="regex">
-                    <label for="import-type-regex" data-i18n="regex">正規表達式</label>
-                </div>
-
-                <div class="cstt-block cstt-json-scope-block">
-                    <label data-i18n="jsonScope">JSON 字串轉換範圍:</label>
-                    <label><input type="radio" name="json-conversion-scope" value="all" checked> <span data-i18n="jsonAll">轉換所有字串欄位</span></label>
-                    <label><input type="radio" name="json-conversion-scope" value="selected"> <span data-i18n="jsonSelected">只轉換選定欄位</span></label>
-                </div>
-                <div class="cstt-block" id="json-fields-block" style="display: none;">
-                    <label for="json-fields-input" data-i18n="jsonFields">欄位名稱/路徑（逗號分隔）:</label>
-                    <input type="text" id="json-fields-input" class="text_pole" style="flex: 1;" placeholder="name,description,data.name">
-                </div>
-
-                <div>
-                    <button id="convert-button" class="menu_button" data-i18n="convert">轉換</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Custom Dictionary Drawer -->
-        <div class="inline-drawer">
-            <div class="inline-drawer-toggle inline-drawer-header">
-                <b data-i18n="customDictionary">外掛字典管理 (Custom Dictionary)</b>
-                <div class="inline-drawer-icon fa-solid fa-circle-chevron-down"></div>
-            </div>
-            <div class="inline-drawer-content" style="display: none;">
-                <div class="cstt-block file-input-block">
-                    <div id="dict-list-container" style="width: 100%; border: 1px solid var(--border-color); padding: 8px; margin-bottom: 8px; max-height: 200px; overflow-y: auto; background-color: var(--background-color-secondary); border-radius: 5px;">
-                        <div style="font-style: italic; color: gray; text-align: center;">暫無儲存的字典</div>
-                    </div>
-                    <div class="file-input-controls">
-                        <input type="file" id="add-dict-input" class="text_pole" multiple accept=".txt,.json" style="display: none;">
-                        <button id="create-dict-btn" class="menu_button" data-i18n="createDictionary">新建字典</button>
-                        <button id="add-dict-btn" class="menu_button" data-i18n="importDictionary">匯入字典...</button>
-                        <button id="clear-dicts-btn" class="menu_button" data-i18n="clearList">清空列表</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Dictionary Tools Drawer -->
-        <div class="inline-drawer">
-            <div class="inline-drawer-toggle inline-drawer-header">
-                <b data-i18n="dictionaryTools">字典工具 (Dictionary Tools)</b>
-                <div class="inline-drawer-icon fa-solid fa-circle-chevron-down"></div>
-            </div>
-            <div class="inline-drawer-content" style="display: none;">
-                <div class="cstt-block">
-                    <label data-i18n="dictionaryConvert">字典轉換:</label>
-                    <input type="file" id="tool-dict-input" class="text_pole" accept=".txt" style="display: none;">
-                    <button id="tool-dict-select-btn" class="menu_button" data-i18n="selectTxtDictionary">選擇 TXT 字典...</button>
-                    <button id="tool-convert-json-btn" class="menu_button" data-i18n="convertToJson">轉為 JSON</button>
-                </div>
-                <div class="cstt-block">
-                    <input type="checkbox" id="tool-auto-mount-checkbox" checked>
-                    <label for="tool-auto-mount-checkbox" data-i18n="autoMountDictionary">轉換後自動加入外掛字典列表</label>
-                </div>
-                <span id="tool-dict-status" style="font-style: italic; font-size: 0.8em;"></span>
-            </div>
-        </div>
-
-        <!-- AI Response Conversion Drawer -->
-        <div class="inline-drawer">
-            <div class="inline-drawer-toggle inline-drawer-header">
-                <b data-i18n="aiConversion">AI 回覆即時轉換</b>
-                <div class="inline-drawer-icon fa-solid fa-circle-chevron-down"></div>
-            </div>
-            <div class="inline-drawer-content" style="display: none;">
-                <div class="cstt-block">
-                    <input type="checkbox" id="ai-convert-enable">
-                    <label for="ai-convert-enable" data-i18n="enableAiConversion">啟用 AI 回覆攔截轉換</label>
-                </div>
-                <div class="cstt-block">
-                    <div class="cstt-block" id="ai-convert-mode-block" style="display: none;">
-                        <label for="ai-conversion-mode-select" data-i18n="conversionMode">轉換模式:</label>
-                        <select id="ai-conversion-mode-select" class="text_pole">
-                            <option value="s2t">簡體 -> 繁體 (標準)</option>
-                            <option value="t2s">繁體 -> 簡體 (標準)</option>
-                            <option value="s2tw">簡體 -> 臺灣正體</option>
-                            <option value="tw2s">臺灣正體 -> 簡體</option>
-                            <option value="s2twp" selected>簡體 -> 臺灣正體 (含慣用語)</option>
-                            <option value="tw2sp">臺灣正體 (含慣用語) -> 簡體</option>
-                            <option value="s2hk">簡體 -> 香港繁體</option>
-                            <option value="hk2s">香港繁體 -> 簡體</option>
-                            <option value="t2tw">繁體 (標準) -> 臺灣正體</option>
-                            <option value="t2hk">繁體 (標準) -> 香港繁體</option>
+                <div class="cstt-fields">
+                    <label><span data-i18n="conversionMode"></span><select data-setting="conversionMode" data-modes></select></label>
+                    <label><span data-i18n="afterConvert"></span>
+                        <select data-setting="autoImport" data-boolean>
+                            <option value="true" data-i18n="afterImport"></option>
+                            <option value="false" data-i18n="afterDownload"></option>
                         </select>
+                    </label>
+                </div>
+                <label class="cstt-switch">
+                    <input type="checkbox" data-setting="fullConsistentConversion">
+                    <span><b data-i18n="fullConsistent"></b><small data-i18n="fullConsistentHint"></small></span>
+                </label>
+
+                <div class="cstt-run">
+                    <progress id="convert-progress" max="100" value="0" hidden></progress>
+                    <div class="cstt-actions">
+                        <button type="button" class="cstt-primary" id="convert-button" data-i18n="convert"></button>
+                        <button type="button" id="clear-files" data-i18n="clearFiles"></button>
+                        <output id="convert-status"></output>
                     </div>
                 </div>
-            </div>
-        </div>
+            </section>
 
-        <!-- Log Area (Keep visible for feedback) -->
-        <div id="status-area">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h4 style="margin: 0;" data-i18n="logTitle">轉換日誌</h4>
-                <button id="clear-log-btn" class="menu_button" style="padding: 2px 8px; font-size: 0.8em;" data-i18n="clearLog">清空日誌</button>
-            </div>
-            <pre id="log-output"></pre>
-        </div>
-
-        <hr>
-        <div>
-            <p data-i18n="contact">對於插件有問題可聯絡提問</p>
-            <p data-i18n="originalAuthor">原作者 (Original Author):</p>
-            <ul>
-                <li>Discord: enclave_x0775</li>
-                <li>Telegram: @Enclave_X</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- Dictionary Editor Modal -->
-    <div id="cstt-dict-editor-modal" class="cstt-modal" style="display: none;">
-        <div class="cstt-modal-content">
-            <h3 data-i18n="editDictionary">編輯字典 (Edit Dictionary)</h3>
-            <p style="font-size: 0.85em; color: var(--text-color-secondary); margin-bottom: 10px;">
-                <span data-i18n="dictNotice">注意：自定義字典具有最高優先級。若設定單字規則導致詞彙轉換錯誤，請將正確的詞彙規則也加入字典。系統會優先匹配較長的詞彙。</span>
-            </p>
-            <div class="cstt-block">
-                <label data-i18n="name">名稱:</label>
-                <input type="text" id="cstt-dict-name" class="text_pole" placeholder="My Dictionary">
-            </div>
-            <div style="margin: 10px 0; max-height: 400px; overflow-y: auto;">
-                <div class="cstt-dict-header-row" style="display: flex; gap: 5px; font-weight: bold; margin-bottom: 5px;">
-                    <span style="flex: 1;" data-i18n="original">原文 (Original)</span>
-                    <span style="flex: 1;" data-i18n="replacement">替換 (Replacement)</span>
-                    <span style="width: 30px;"></span>
+            <section data-panel="dictionary">
+                <div id="dict-browser">
+                    <p data-i18n="dictHint"></p>
+                    <ul class="cstt-list" id="dict-list"></ul>
+                    <div class="cstt-actions">
+                        <button type="button" class="cstt-primary" id="dict-create" data-i18n="createDictionary"></button>
+                        <label class="cstt-button"><input type="file" id="dict-import" multiple accept=".txt,.json"><span data-i18n="importDictionary"></span></label>
+                        <button type="button" class="cstt-danger" id="dict-clear" data-i18n="clearDictionaries"></button>
+                    </div>
                 </div>
-                <div id="cstt-dict-entries">
-                    <!-- Entries injected via JS -->
+                <form id="dict-editor" hidden>
+                    <label class="cstt-field"><span data-i18n="name"></span><input type="text" id="dict-name" required></label>
+                    <div class="cstt-entry cstt-entry-head"><span data-i18n="original"></span><span data-i18n="replacement"></span></div>
+                    <div id="dict-entries"></div>
+                    <button type="button" id="dict-add-entry" data-i18n="addEntry"></button>
+                    <small data-i18n="dictNotice"></small>
+                    <div class="cstt-actions">
+                        <button type="submit" class="cstt-primary" data-i18n="save"></button>
+                        <button type="button" id="dict-cancel" data-i18n="cancel"></button>
+                    </div>
+                </form>
+            </section>
+
+            <section data-panel="ai">
+                <label class="cstt-switch">
+                    <input type="checkbox" data-setting="aiConvertEnabled">
+                    <span><b data-i18n="aiEnable"></b><small data-i18n="aiHint"></small></span>
+                </label>
+                <div class="cstt-fields" data-show="aiConvertEnabled">
+                    <label><span data-i18n="conversionMode"></span><select data-setting="aiConvertMode" data-modes></select></label>
                 </div>
-            </div>
-            <button id="cstt-add-entry-btn" class="menu_button"><i class="fa-solid fa-plus"></i> <span data-i18n="addEntry">新增詞條</span></button>
-            <div class="cstt-modal-footer">
-                <button id="cstt-save-dict-btn" class="menu_button" data-i18n="save">儲存</button>
-                <button id="cstt-cancel-dict-btn" class="menu_button" data-i18n="cancel">取消</button>
-            </div>
-        </div>
+            </section>
+
+            <section data-panel="advanced">
+                <details open>
+                    <summary data-i18n="onlineScripts"></summary>
+                    <label class="cstt-switch"><input type="checkbox" data-setting="inlineOnlineScripts"><span><b data-i18n="inlineScripts"></b><small data-i18n="inlineHint"></small></span></label>
+                    <label class="cstt-switch"><input type="checkbox" data-setting="runtimeConvertOnlineScripts"><span><b data-i18n="runtimeConvert"></b><small data-i18n="runtimeHint"></small></span></label>
+                    <label class="cstt-switch"><input type="checkbox" data-setting="convertDownloadedScripts"><span><b data-i18n="convertScripts"></b><small data-i18n="convertScriptsHint"></small></span></label>
+                </details>
+                <details>
+                    <summary data-i18n="jsonScope"></summary>
+                    <label class="cstt-field"><span data-i18n="jsonScopeLabel"></span>
+                        <select data-setting="jsonConversionScope">
+                            <option value="all" data-i18n="jsonAll"></option>
+                            <option value="selected" data-i18n="jsonSelected"></option>
+                        </select>
+                    </label>
+                    <label class="cstt-field" data-show="jsonConversionScope=selected"><span data-i18n="jsonFields"></span><textarea rows="3" data-setting="jsonSelectedFields"></textarea></label>
+                </details>
+                <details>
+                    <summary data-i18n="protection"></summary>
+                    <label class="cstt-switch"><input type="checkbox" data-setting="protectionEnabled"><span><b data-i18n="protectionEnable"></b><small data-i18n="protectionHint"></small></span></label>
+                    <div class="cstt-fields" data-show="protectionEnabled">
+                        <label><span data-i18n="protectedWorld"></span><textarea rows="5" data-setting="protectedWorldEntryPatterns" data-lines></textarea></label>
+                        <label><span data-i18n="protectedScript"></span><textarea rows="5" data-setting="protectedScriptPatterns" data-lines></textarea></label>
+                    </div>
+                </details>
+                <details>
+                    <summary data-i18n="scanTool"></summary>
+                    <p data-i18n="scanHint"></p>
+                    <label class="cstt-switch" id="scan-folder"><input type="checkbox" data-setting="scanWriteToMountFolder"><span><b data-i18n="scanFolder"></b><small data-i18n="scanFolderHint"></small></span></label>
+                    <div class="cstt-actions">
+                        <label class="cstt-button"><input type="file" id="scan-input" accept=".png,.json"><span id="scan-name"></span></label>
+                        <button type="button" class="cstt-primary" id="scan-button" data-i18n="scanButton"></button>
+                    </div>
+                </details>
+                <details>
+                    <summary><span data-i18n="localMount"></span> <small id="mount-count"></small></summary>
+                    <label class="cstt-switch"><input type="checkbox" data-setting="localMountEnabled"><span><b data-i18n="localMountEnable"></b><small data-i18n="localMountHint"></small></span></label>
+                    <label class="cstt-field"><span data-i18n="manifest"></span><textarea rows="6" id="manifest-input" spellcheck="false"></textarea></label>
+                    <div class="cstt-actions">
+                        <button type="button" class="cstt-primary" id="manifest-save" data-i18n="save"></button>
+                        <button type="button" id="manifest-reload" data-i18n="manifestReload"></button>
+                    </div>
+                </details>
+            </section>
+        </main>
+
+        <footer>
+            <details id="log-details">
+                <summary data-i18n="log"></summary>
+                <pre id="log-output"></pre>
+            </details>
+            <small>CSTT v3.0.0 · Enclave0775 · Discord: enclave_x0775 · Telegram: @Enclave_X</small>
+        </footer>
     </div>
 </div>
