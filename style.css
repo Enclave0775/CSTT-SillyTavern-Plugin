@@ -1,14 +1,3 @@
-/* 擴充功能面板內的開啟按鈕 */
-.cstt-launcher {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-.cstt-launcher .menu_button {
-    width: max-content;
-}
-
 /* ---- 主視窗：自有配色，不隨 SillyTavern 主題改變 ---- */
 #cstt-app {
     --bg: #16181d;

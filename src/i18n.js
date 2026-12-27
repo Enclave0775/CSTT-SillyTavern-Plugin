@@ -5,7 +5,6 @@ const LANGUAGES = ['zh-TW', 'zh-CN', 'en'];
 
 const TEXT = {
     title: ['CSTT 簡繁轉換', 'CSTT 简繁转换', 'CSTT Chinese Converter'],
-    open: ['開啟', '打开', 'Open'],
     close: ['關閉', '关闭', 'Close'],
     language: ['介面語言', '界面语言', 'Interface language'],
     tabConvert: ['轉換檔案', '转换文件', 'Convert files'],

@@ -1,7 +1,8 @@
 <!-- 文字由 src/i18n.js 依 data-i18n 填入；data-setting 綁定設定值；data-show 控制顯示條件。 -->
-<div class="cstt-launcher inline-drawer wide100p">
+<!-- 沿用 SillyTavern 抽屜標題的外觀；外層不加 inline-drawer，點擊才不會觸發內建的展開動作。 -->
+<div class="inline-drawer-toggle inline-drawer-header interactable" role="button" aria-haspopup="dialog" tabindex="0" data-open-cstt>
     <b data-i18n="title"></b>
-    <button type="button" class="menu_button" data-open-cstt><i class="fa-solid fa-right-left"></i> <span data-i18n="open"></span></button>
+    <div class="fa-solid fa-circle-chevron-right inline-drawer-icon"></div>
 </div>
 
 <div id="cstt-app" role="dialog" aria-modal="true" aria-labelledby="cstt-title" tabindex="-1" hidden>
